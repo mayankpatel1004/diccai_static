@@ -15,6 +15,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo $url;?>all.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="<?php echo $url;?>styles.css" />
   <script>
     tailwind.config = {
       theme: {
@@ -112,6 +113,11 @@ $current_page = basename($_SERVER['PHP_SELF']);
         </li>
         <li class="nav-item">
           <a href="<?php echo $url;?>about" class="nav-link <?php echo $current_page === 'about.php' ? 'active' : ''; ?>">About</a>
+        </li>
+        <li class="nav-item">
+          <a href="<?php echo $url;?>profile20261.php" class="nav-link <?php echo $current_page === 'profile2026.php' ? 'active' : ''; ?>">
+            Profile 2026
+          </a>
         </li>
         <li class="nav-item has-submenu">
           <a href="<?php echo $url;?>achivements?gallery=1" class="nav-link <?php echo $current_page === 'achivements.php' ? 'active' : ''; ?>">
