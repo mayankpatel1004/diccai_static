@@ -114,10 +114,20 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <li class="nav-item">
           <a href="<?php echo $url;?>about" class="nav-link <?php echo $current_page === 'about.php' ? 'active' : ''; ?>">About</a>
         </li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a href="<?php echo $url;?>profile20261.php" class="nav-link <?php echo $current_page === 'profile2026.php' ? 'active' : ''; ?>">
             Profile 2026
           </a>
+        </li> -->
+        <li class="nav-item has-submenu">
+          <a href="<?php echo $url;?>events" class="nav-link <?php echo $current_page === 'events.php' ? 'active' : ''; ?>">
+            Events 2026<span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+          </a>
+          <ul class="submenu">
+              <li><a href="<?php echo $url;?>events.php">Initiatives & Impact </a></li>
+              <li><a href="<?php echo $url;?>events2.php">Community Initiatives </a></li>
+              <li><a href="<?php echo $url;?>events3.php">Events Impact </a></li>
+          </ul>
         </li>
         <li class="nav-item has-submenu">
           <a href="<?php echo $url;?>achivements?gallery=1" class="nav-link <?php echo $current_page === 'achivements.php' ? 'active' : ''; ?>">
