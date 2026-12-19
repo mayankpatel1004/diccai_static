@@ -196,7 +196,8 @@ h1 {
     width: 100%;
     height: 220px;
     object-fit: contain;
-    background: #fff
+    background: #fff;
+    cursor: pointer
 }
 
 .event-photo figcaption {
@@ -253,6 +254,169 @@ h1 {
 
     .container {
         padding: 20px 12px 50px
+    }
+}
+
+/* ---- Lightbox styles ---- */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 20, 32, .94);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    touch-action: pan-y pinch-zoom;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-stage {
+    position: relative;
+    max-width: 94vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 94vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.lightbox-caption {
+    margin: 12px 0 0;
+    color: #e3eef8;
+    font-size: .9rem;
+    text-align: center;
+    max-width: 90vw;
+    line-height: 1.4;
+}
+
+.lightbox-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .18s ease;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+    background: rgba(255, 255, 255, .32);
+    outline: none;
+}
+
+.lightbox-prev {
+    left: max(8px, 2vw);
+}
+
+.lightbox-next {
+    right: max(8px, 2vw);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .18s ease;
+    z-index: 2;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    background: rgba(255, 255, 255, .32);
+    outline: none;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    color: #cfe0ef;
+    font-size: .82rem;
+    letter-spacing: .04em;
+    background: rgba(0, 0, 0, .35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+@media(max-width:600px) {
+    .lightbox {
+        padding: 8px;
+    }
+
+    .lightbox-image {
+        max-width: 96vw;
+        max-height: 72vh;
+    }
+
+    .lightbox-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .lightbox-close {
+        width: 40px;
+        height: 40px;
+        font-size: 1.35rem;
+    }
+
+    .lightbox-caption {
+        font-size: .82rem;
+        margin-top: 8px;
+    }
+}
+
+@media(max-height:520px) {
+    .lightbox-image {
+        max-height: 70vh;
+    }
+
+    .lightbox-caption {
+        display: none;
     }
 }
 </style>
@@ -631,6 +795,19 @@ h1 {
         has been marked as not specified rather than assumed. The original multilingual images have intentionally not
         been edited or translated.</div>
 </main>
+
+<!-- Lightbox markup -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">&times;</button>
+    <div class="lightbox-stage">
+        <button class="lightbox-btn lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">&#8249;</button>
+        <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        <button class="lightbox-btn lightbox-next" id="lightboxNext" type="button" aria-label="Next image">&#8250;</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
 <script>
 (function() {
     const input = document.getElementById('eventSearch');
@@ -646,6 +823,133 @@ h1 {
         });
         empty.style.display = visible ? 'none' : 'block';
     });
+})();
+
+/* ---- Image lightbox ---- */
+(function() {
+    const galleryImages = [...document.querySelectorAll('.event-photo img')];
+    if (!galleryImages.length) return;
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lightboxImage');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbCounter = document.getElementById('lightboxCounter');
+    const btnClose = document.getElementById('lightboxClose');
+    const btnPrev = document.getElementById('lightboxPrev');
+    const btnNext = document.getElementById('lightboxNext');
+
+    let currentIndex = 0;
+    let lastFocused = null;
+
+    function isVisible(img) {
+        // skip images inside a search-hidden card
+        const card = img.closest('.event-card');
+        return !card || card.style.display !== 'none';
+    }
+
+    function visibleImages() {
+        return galleryImages.filter(isVisible);
+    }
+
+    function showAt(index) {
+        const imgs = visibleImages();
+        if (!imgs.length) return;
+        currentIndex = (index + imgs.length) % imgs.length;
+        const img = imgs[currentIndex];
+        const fig = img.closest('figure');
+        const cap = fig ? fig.querySelector('figcaption') : null;
+        const altText = img.getAttribute('alt') || '';
+        const captionText = cap ? cap.textContent.trim() : altText;
+
+        lbImage.src = img.currentSrc || img.src;
+        lbImage.alt = altText;
+        lbCaption.textContent = captionText || '';
+        lbCounter.textContent = (currentIndex + 1) + ' / ' + imgs.length;
+
+        // Hide navigation when only one image is available
+        const multiple = imgs.length > 1;
+        btnPrev.style.display = multiple ? 'flex' : 'none';
+        btnNext.style.display = multiple ? 'flex' : 'none';
+    }
+
+    function openLightbox(img) {
+        const imgs = visibleImages();
+        const idx = imgs.indexOf(img);
+        if (idx === -1) return;
+        lastFocused = document.activeElement;
+        showAt(idx);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        btnClose.focus();
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        lbImage.src = '';
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus();
+        }
+    }
+
+    function nextImage() { showAt(currentIndex + 1); }
+    function prevImage() { showAt(currentIndex - 1); }
+
+    // Click / tap on an image opens the lightbox
+    galleryImages.forEach(img => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Open image in viewer: ' + (img.getAttribute('alt') || 'event image'));
+
+        img.addEventListener('click', () => openLightbox(img));
+        img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLightbox(img);
+            }
+        });
+    });
+
+    btnClose.addEventListener('click', closeLightbox);
+    btnNext.addEventListener('click', nextImage);
+    btnPrev.addEventListener('click', prevImage);
+
+    // Close when clicking the dark backdrop area
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') { closeLightbox(); }
+        else if (e.key === 'ArrowRight') { nextImage(); }
+        else if (e.key === 'ArrowLeft') { prevImage(); }
+    });
+
+    // Touch swipe support (mobile friendly)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchActive = false;
+
+    lightbox.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchActive = true;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+        if (!touchActive) return;
+        touchActive = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        // Require a clear horizontal swipe and ignore vertical scrolls
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) nextImage();
+            else prevImage();
+        }
+    }, { passive: true });
 })();
 </script>
 <?php include 'footer.php';?>
