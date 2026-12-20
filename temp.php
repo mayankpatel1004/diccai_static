@@ -1,23 +1,40 @@
-Please create bootstrap html for below :
-========================================
-Secured website. 
+DICCAI - Empowerment & Self-Reliance for Divyang Individuals
+DICCAI & BVG Group Strategic joint Venture
+A Social Welfare Organisation's Efforts to Empower People with Disabiitiers
+COVID-19 Vaccination & Relief for Divyang Individuals
 
-- Login 
-- Forgot Password
-- Token and Reset Password
-- Registration
-- Dashboard
-- Items Listing (Listing, Search by keyword, sort by [item_id ASC, item_id DESC], search by status[Dropdown->Active,Inactive], Action[Active,Inactive,Trash]). Pagination in footer.
-- Item Form (4 columns per row. Textbox, Dropdown, Dropdown with multiple selection, file upload, publish date, publish end date, description [Any free text editor], short description[textarea]).
-- Role form (Role Title, Status). Apart from this.Module ID,Module Name, View(Checkbox), Add(Checkbox), Edit(Checkbox), Delete(Checkbox). List of all modules and checkbox besides all modules.
-- Site configurations. Accordions multiple accordions.
+Lokmat - Best NGO Award 2026
+Divyang (Cricket  Team)
+DICCAI's Efforts for a Self-Reliant Divyang Community
+Awareness Program on Positive Thinking & Meditation (TV9 Marathi)
+Assistive Equipment Distribution to Divyang Individuals
 
-Public Pages : 
-- Home
-- About Us (List of persons and descriptions).
-- Services.
-- Image gallery with popup detail image.
-- Contact page.
-- Our Work.
+Corona Vaccination Drive for Divyang Individuals
+Industry Opportunities for Divyang Empowerment
+Health Insurance Initiative for Divyang Children
+Essential Relief & Support for Divyang Families
 
-Please create professional bootstrap html without dependencies of third party.
+Employment for Persons Opportunities with Disabilities
+Community Recognition and Roti Bank Inauguration
+Divyang Mask-Making and Livelihood Initiative
+Machines andof Sewing Support Materials
+
+Creating Awareness & Support for Divyang Individuals
+Honouring & Empowering Divyang Achievers
+Promoting Scientific Learning for Divyang Students
+Distribution of Essential Kits for Divyang Individuals
+
+Creating Awareness & Support for Divyang Individuals
+Honouring & Empowering Divyang Achievers
+Supporting Education for Divyang Students
+Skill & Opportunity for Divyang  Youth
+
+Creating Awareness & Support for Divyang Individuals
+Honouring & Empowering Divyang Achievers
+Promoting Scientific Learning for Divyang Students
+Distribution of Essential Kits for Divyang Individuals
+
+Creating Awareness & Support for Divyang Individuals
+Honouring & Empowering Divyang Achievers
+Promoting Inclusive Social Development
+Distribution of Essential Kits for Divyang Individuals

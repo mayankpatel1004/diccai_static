@@ -120,13 +120,15 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </a>
         </li> -->
         <li class="nav-item has-submenu">
-          <a href="<?php echo $url;?>events" class="nav-link <?php echo $current_page === 'events.php' ? 'active' : ''; ?>">
+          <a href="<?php echo $url;?>leadership" class="nav-link <?php echo $current_page === 'events.php' ? 'active' : ''; ?>">
             Events 2026<span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
           </a>
           <ul class="submenu">
-              <li><a href="<?php echo $url;?>events.php">Initiatives & Impact </a></li>
-              <li><a href="<?php echo $url;?>events2.php">Community Initiatives </a></li>
-              <li><a href="<?php echo $url;?>events3.php">Events Impact </a></li>
+              <li><a href="<?php echo $url;?>leadership.php">Leadership</a></li>
+              <li><a href="<?php echo $url;?>vision-objectives.php">Vision & Objectives</a></li>
+              <li><a href="<?php echo $url;?>legal-compliance.php">Legal & Compliance</a></li>
+              <li><a href="<?php echo $url;?>initiatives-programs.php">Initiative & Programs</a></li>
+              <li><a href="<?php echo $url;?>media-events.php">Media & Events</a></li>
           </ul>
         </li>
         <li class="nav-item has-submenu">
