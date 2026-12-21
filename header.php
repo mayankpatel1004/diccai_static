@@ -114,23 +114,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <li class="nav-item">
           <a href="<?php echo $url;?>about" class="nav-link <?php echo $current_page === 'about.php' ? 'active' : ''; ?>">About</a>
         </li>
+        <li class="nav-item">
+          <a href="<?php echo $url;?>vision-mission.php" class="nav-link <?php echo $current_page === 'vision-mission.php' ? 'active' : ''; ?>">Vision & Mission</a>
+        </li>
         <!-- <li class="nav-item">
           <a href="<?php echo $url;?>profile20261.php" class="nav-link <?php echo $current_page === 'profile2026.php' ? 'active' : ''; ?>">
             Profile 2026
           </a>
         </li> -->
-        <li class="nav-item has-submenu">
-          <a href="<?php echo $url;?>leadership" class="nav-link <?php echo $current_page === 'events.php' ? 'active' : ''; ?>">
-            Events 2026<span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
-          </a>
-          <ul class="submenu">
-              <li><a href="<?php echo $url;?>leadership.php">Leadership</a></li>
-              <li><a href="<?php echo $url;?>vision-objectives.php">Vision & Objectives</a></li>
-              <li><a href="<?php echo $url;?>legal-compliance.php">Legal & Compliance</a></li>
-              <li><a href="<?php echo $url;?>initiatives-programs.php">Initiative & Programs</a></li>
-              <li><a href="<?php echo $url;?>media-events.php">Media & Events</a></li>
-          </ul>
-        </li>
         <li class="nav-item has-submenu">
           <a href="<?php echo $url;?>achivements?gallery=1" class="nav-link <?php echo $current_page === 'achivements.php' ? 'active' : ''; ?>">
             Contribution <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
@@ -157,6 +148,8 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </a>
           <ul class="submenu">
             <li><a href="<?php echo $url;?>social-initiatives">Awards &amp; Social Initiatives</a></li>
+            <li><a href="<?php echo $url;?>media-events.php">Media & Events</a></li>
+            <li><a href="<?php echo $url;?>initiatives-programs.php">Initiative & Programs</a></li>
             <li><a href="<?php echo $url;?>vip-mart">Divya VIP Mart</a></li>
             <li><a href="<?php echo $url;?>social-launge">Divya Service Lounge</a></li>
           </ul>
@@ -165,11 +158,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
           <a href="<?php echo $url;?>our-objectives" class="nav-link <?php echo $current_page === 'our-objectives.php' ? 'active' : ''; ?>">Objectives</a>
         </li>
         <li class="nav-item">
-          <a href="<?php echo $url;?>csr-funds" class="nav-link <?php echo $current_page === 'csr-funds.php' ? 'active' : ''; ?>">CSR Funds</a>
+          <a href="<?php echo $url;?>legal-compliance" class="nav-link <?php echo $current_page === 'legal-compliance.php' ? 'active' : ''; ?>">Legal & Complaince</a>
         </li>
-        <li class="nav-item">
-          <a href="<?php echo $url;?>contact" class="nav-link <?php echo $current_page === 'contact.php' ? 'active' : ''; ?>">Contact</a>
-        </li>
+        
         <li class="nav-item lg:ml-2 mt-2 lg:mt-0">
           <a href="<?php echo $url;?>qr-code" class="nav-link donate-cta justify-center">
             <i class="fa-solid fa-hand-holding-heart"></i> Donate Now

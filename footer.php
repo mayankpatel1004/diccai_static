@@ -52,6 +52,7 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="<?php echo $url;?>" class="hover:text-amber-400 transition">Home</a></li>
             <li><a href="<?php echo $url;?>about" class="hover:text-amber-400 transition">About Us</a></li>
+            <li><a href="<?php echo $url;?>contact" class="hover:text-amber-400 transition">Contact</a></li>
             <li><a href="<?php echo $url;?>our-objectives" class="hover:text-amber-400 transition">Our Objectives</a></li>
             <li><a href="<?php echo $url;?>csr-funds" class="hover:text-amber-400 transition">CSR Funds</a></li>
             <li><a href="<?php echo $url;?>vip-mart" class="hover:text-amber-400 transition">Divya VIP Mart</a></li>
