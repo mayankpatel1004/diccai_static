@@ -40,13 +40,3 @@ https://www.diccai.com/customize-services-provider
 https://www.diccai.com/terms-and-conditions
 https://www.diccai.com/cancellation-and-refund
 https://www.diccai.com/privacy-policy-1
-
-
-
-All content is pleaced to suitable modules : 
--------------------------------
-1) Leadership is placed to about section.
-2) Visions & Objectives placed to objectives.
-3) New module on header Legal & Complaince
-4) Initiatives & Programs moved to Inititaives top menu.
-5) Media & Events will visible under Inititaives.
